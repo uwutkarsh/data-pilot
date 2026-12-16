@@ -7,7 +7,7 @@ def main() -> None:
         print("No file selected.")
         return
 
-    print(f"Successfully read {result.bytes_read} bytes.")
+    print(f"Sampled {result.bytes_sampled} bytes.")
     print(f"Encoding: {result.encoding.encoding}")
     print(f"Confidence: {result.encoding.confidence:.2f}")
     print(f"Detection method: {result.encoding.method}")

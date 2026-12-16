@@ -1,0 +1,1 @@
+-- have to update service.py  and make sure duckdb works

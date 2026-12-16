@@ -1,11 +1,8 @@
-from data_pilot.sniffer.reader import read_file
-
-
-def pick_file() -> bytes | None:
-    """Open a file picker dialog and return the selected file's contents as bytes.
+def pick_file() -> str | None:
+    """Open a file picker dialog and return the selected file's path.
 
     Returns:
-        bytes | None: The selected file's contents, or None if cancelled.
+        str | None: The selected file's path, or None if cancelled.
     """
     from tkinter import Tk, filedialog
 
@@ -21,4 +18,4 @@ def pick_file() -> bytes | None:
     if not file_path:
         return None
 
-    return read_file(file_path)
+    return file_path

@@ -1,24 +1,30 @@
 from pathlib import Path
 
-def read_file(path : str | Path)-> bytes:
-    """Read a file from given path and return its contents as bytes.
-    
-    Args:
-        path (str | Path): The path to the file to be read.
-    Returns:
-        bytes: The contents of the file as bytes.
+
+def read_file(path: str | Path) -> bytes:
+    """Read the entire file and return its contents as bytes."""
+    return _read_bytes(path)
+
+
+def read_sample(path: str | Path, max_bytes: int) -> bytes:
+    """Read at most max_bytes from a file .
+
     Raises:
-        FileNotFoundError: If the file does not exist.
-        IsADirectoryError: If the path is a directory, not a file.
-        PermissionError: If the file cannot be read due to permission issues.
-        OSError: For other operating system or I/o errors.
+        ValueError: If max_bytes is less than or equal to zero.
     """
+    if max_bytes <= 0:
+        raise ValueError("max_bytes must be greater than zero")
+
+    return _read_bytes(path, max_bytes)
+
+
+def _read_bytes(path: str | Path, max_bytes: int | None = None) -> bytes:
     path = Path(path)
-    
-    # Open directly (EAFP - Easier to Ask for Forgiveness than Permission) to avoid a check-then-act race condition. 
+
+    # Open directly to avoid a check-then-act race condition.
     try:
         with path.open("rb") as file:
-            return file.read()
+            return file.read() if max_bytes is None else file.read(max_bytes)
     except FileNotFoundError as exc:
         raise FileNotFoundError(f"File not found: {path}") from exc
     except IsADirectoryError as exc:
